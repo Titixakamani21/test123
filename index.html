@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Clay Oven by Sharma — Feuergeröstete indische Küche, Cottbus</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500&family=Alex+Brush&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+
+<!-- DRAWER -->
+<div class="drawer" id="drawer">
+  <div class="drawer-head">
+    <img src="Images/logo.png" alt="Clay Oven by Sharma"/>
+    <button class="drawer-close" id="drawerClose">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <nav class="drawer-nav">
+    <a href="#" onclick="goTo('about');return false;"    data-en="About"      data-de="Über uns">Über uns</a>
+    <a href="#" onclick="goTo('menu');return false;"     data-en="Menu"       data-de="Speisekarte">Speisekarte</a>
+    <a href="#" onclick="goTo('experience');return false;" data-en="Experience" data-de="Erlebnis">Erlebnis</a>
+    <a href="#" onclick="goTo('reviews');return false;"  data-en="Reviews"    data-de="Bewertungen">Bewertungen</a>
+    <a href="#" onclick="goTo('footer');return false;"   data-en="Contact"    data-de="Kontakt">Kontakt</a>
+  </nav>
+  <a href="#" class="drawer-book-btn" onclick="openContact();return false;" data-en="Book a Table →" data-de="Tisch reservieren →">Tisch reservieren →</a>
+  <div class="lang-switch drawer-lang" aria-label="Choose language">
+    <button class="lang-btn" type="button" data-lang="en">EN</button>
+    <button class="lang-btn active" type="button" data-lang="de">DE</button>
+  </div>
+  <div class="drawer-info">
+    <p><strong>Altmarkt 21,</strong> 03046 Cottbus</p>
+    <p data-en="Tue–Sat 17:00–23:00 · Monday Closed" data-de="Di–Sa 17:00–23:00 · Montag geschlossen">Di–Sa 17:00–23:00 · Montag geschlossen</p>
+    <p>+49 (355) 000-0000</p>
+  </div>
+</div>
+
+
+<!-- CONTACT OVERLAY -->
+<div class="contact-overlay" id="contactOverlay">
+  <nav class="contact-nav">
+    <img src="Images/logo.png" alt="Clay Oven by Sharma"/>
+    <button class="co-close" id="coClose">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </nav>
+  <div class="contact-body">
+    <h2>
+      <span class="t-en">Book your <em>table</em></span>
+      <span class="t-de">Reservieren Sie <em>Ihren Tisch</em></span>
+    </h2>
+    <p class="contact-sub" data-en="We'd love to have you. Fill in your details and we'll confirm your reservation." data-de="Wir freuen uns auf Sie. Tragen Sie Ihre Daten ein, und wir bestätigen Ihre Reservierung.">Wir freuen uns auf Sie. Tragen Sie Ihre Daten ein, und wir bestätigen Ihre Reservierung.</p>
+    <form onsubmit="return false;">
+      <div class="form-row">
+        <div class="fg">
+          <label data-en="Full name" data-de="Vollständiger Name">Vollständiger Name</label>
+          <input type="text" data-en-placeholder="Your name" data-de-placeholder="Ihr Name" placeholder="Ihr Name"/>
+        </div>
+        <div class="fg">
+          <label data-en="Email" data-de="E-Mail">E-Mail</label>
+          <input type="email" data-en-placeholder="your@email.com" data-de-placeholder="ihre@email.de" placeholder="ihre@email.de"/>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="fg">
+          <label data-en="Date" data-de="Datum">Datum</label>
+          <input type="date"/>
+        </div>
+        <div class="fg">
+          <label data-en="Time" data-de="Uhrzeit">Uhrzeit</label>
+          <select>
+            <option>17:00</option><option>17:30</option><option>18:00</option>
+            <option>18:30</option><option>19:00</option><option>19:30</option>
+            <option>20:00</option><option>20:30</option><option>21:00</option>
+            <option>21:30</option><option>22:00</option>
+          </select>
+        </div>
+      </div>
+      <div class="fg">
+        <label data-en="Number of guests" data-de="Anzahl der Gäste">Anzahl der Gäste</label>
+        <select>
+          <option data-en="1 guest"   data-de="1 Gast">1 Gast</option>
+          <option data-en="2 guests"  data-de="2 Gäste">2 Gäste</option>
+          <option data-en="3 guests"  data-de="3 Gäste">3 Gäste</option>
+          <option data-en="4 guests"  data-de="4 Gäste">4 Gäste</option>
+          <option data-en="5 guests"  data-de="5 Gäste">5 Gäste</option>
+          <option data-en="6+ guests" data-de="6+ Gäste">6+ Gäste</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label data-en="Special requests" data-de="Besondere Wünsche">Besondere Wünsche</label>
+        <textarea data-en-placeholder="Allergies, celebrations, preferences…" data-de-placeholder="Allergien, Feiern, Wünsche..." placeholder="Allergien, Feiern, Wünsche..."></textarea>
+      </div>
+      <button type="submit" class="submit-btn" data-en="Confirm Reservation" data-de="Reservierung bestätigen">Reservierung bestätigen</button>
+    </form>
+    <div class="or-line" data-en="or" data-de="oder">oder</div>
+    <div class="call-cta">
+      <p data-en="Prefer to call us?" data-de="Lieber anrufen?">Lieber anrufen?</p>
+      <a href="tel:+493550000000">+49 (355) 000-0000</a>
+    </div>
+  </div>
+</div>
+
+
+<!-- IMPRINT OVERLAY -->
+<div class="imprint-overlay" id="imprintOverlay">
+  <nav class="contact-nav">
+    <img src="Images/logo.png" alt="Clay Oven by Sharma"/>
+    <button class="co-close" id="imprintClose">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </nav>
+  <div class="imprint-body">
+    <div class="imprint-panel imprint-panel-en">
+      <h2>Imprint</h2>
+      <h3>According to § 5 TMG</h3>
+      <p>Clay Oven by Sharma<br>[Legal form — e.g. Einzelunternehmen / GbR / GmbH]<br>Represented by: [Full legal name of owner]</p>
+      <h3>Address</h3>
+      <p>[Street name and house number]<br>[Postal code] Cottbus<br>Germany</p>
+      <h3>Contact</h3>
+      <p>Tel: [+49 (0)355 ...]<br>Email: [info@clayovenbysharma.de]<br>Web: [www.clayovenbysharma.de]</p>
+      <h3>Tax Information</h3>
+      <p>VAT Identification Number (§ 27a UStG): [DE...]<br>Trade Register: [HRB... — only for GmbH/UG]</p>
+      <h3>Responsible Supervisory Authority</h3>
+      <p>Stadt Cottbus – Ordnungsamt<br>[Address of the authority]</p>
+      <h3>Dispute Settlement</h3>
+      <p>The European Commission provides a platform for online dispute resolution (OS): <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noopener">https://ec.europa.eu/consumers/odr</a>. We are neither willing nor obliged to participate in dispute resolution proceedings before a consumer arbitration board.</p>
+      <h3>Liability for Content</h3>
+      <p>As a service provider, we are responsible for our own content on these pages in accordance with § 7 (1) TMG. Liability is only possible from the point at which we become aware of a specific legal violation. Upon becoming aware of such violations, we will remove the relevant content immediately.</p>
+      <h3>Liability for Links</h3>
+      <p>Our website contains links to external third-party websites over whose content we have no influence. The linked pages were checked for possible legal violations at the time of linking. Upon becoming aware of legal violations, we will remove such links immediately.</p>
+      <h3>Copyright</h3>
+      <p>The content and works on these pages are subject to German copyright law. Reproduction, processing, distribution, or any form of use beyond the limits of copyright law requires written consent. Downloads and copies are only permitted for private, non-commercial use.</p>
+    </div>
+    <div class="imprint-panel imprint-panel-de">
+      <h2>Impressum</h2>
+      <h3>Angaben gemäß § 5 TMG</h3>
+      <p>Clay Oven by Sharma<br>[Rechtsform — z. B. Einzelunternehmen / GbR / GmbH]<br>Vertreten durch: [Vollständiger Name des Inhabers / Geschäftsführers]</p>
+      <h3>Adresse</h3>
+      <p>[Straße und Hausnummer]<br>[Postleitzahl] Cottbus<br>Deutschland</p>
+      <h3>Kontakt</h3>
+      <p>Tel: [+49 (0)355 ...]<br>E-Mail: [info@clayovenbysharma.de]<br>Web: [www.clayovenbysharma.de]</p>
+      <h3>Steuerliche Angaben</h3>
+      <p>Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG: [DE...]<br>Handelsregister: [HRB... — nur bei GmbH/UG erforderlich]</p>
+      <h3>Zuständige Aufsichtsbehörde</h3>
+      <p>Stadt Cottbus – Ordnungsamt<br>[Adresse der Behörde]</p>
+      <h3>Streitschlichtung</h3>
+      <p>Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung bereit: <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noopener">https://ec.europa.eu/consumers/odr</a>. Wir sind weder bereit noch verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+      <h3>Haftung für Inhalte</h3>
+      <p>Als Diensteanbieter sind wir gemäß § 7 Abs. 1 TMG für eigene Inhalte verantwortlich. Eine Haftung ist erst ab dem Zeitpunkt der Kenntnis einer konkreten Rechtsverletzung möglich. Bei Bekanntwerden werden wir diese Inhalte umgehend entfernen.</p>
+      <h3>Haftung für Links</h3>
+      <p>Unser Angebot enthält Links zu externen Websites Dritter. Die verlinkten Seiten wurden zum Zeitpunkt der Verlinkung auf mögliche Rechtsverstöße überprüft. Bei Bekanntwerden von Rechtsverletzungen werden wir derartige Links umgehend entfernen.</p>
+      <h3>Urheberrecht</h3>
+      <p>Die durch den Seitenbetreiber erstellten Inhalte unterliegen dem deutschen Urheberrecht. Downloads und Kopien sind nur für den privaten, nicht kommerziellen Gebrauch gestattet.</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- PRIVACY OVERLAY -->
+<div class="privacy-overlay" id="privacyOverlay">
+  <nav class="contact-nav">
+    <img src="Images/logo.png" alt="Clay Oven by Sharma"/>
+    <button class="co-close" id="privacyClose">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </nav>
+  <div class="imprint-body">
+    <div class="imprint-panel imprint-panel-en">
+      <h2>Privacy Policy</h2>
+      <h3>1. Data Protection at a Glance</h3>
+      <p><strong>General Information</strong><br>The following provides a simple overview of what happens to your personal data when you visit this website. Detailed information can be found in our full privacy policy below.</p>
+      <p><strong>Who is responsible for data collection?</strong><br>Data processing is carried out by the website operator. Contact details are in the Imprint.</p>
+      <p><strong>How do we collect your data?</strong><br>Your data is collected when you provide it directly — e.g. via a contact or reservation form. Other data is collected automatically by our IT systems when you visit the website (browser type, operating system, time of access).</p>
+      <p><strong>What rights do you have?</strong><br>You have the right to receive free information about your stored personal data, and the right to request correction or deletion. You can contact us at the address in the Imprint, and you have the right to lodge a complaint with the competent supervisory authority.</p>
+      <h3>2. Hosting</h3>
+      <p>This website is hosted by an external service provider (hoster). Personal data collected on this website is stored on the host's servers. We have concluded a data processing agreement (DPA) with our hosting provider.</p>
+      <p><strong>Hosting provider:</strong><br>[PLACEHOLDER — e.g. STRATO AG, Hetzner, Netlify, Vercel]</p>
+      <h3>3. General Information and Mandatory Disclosures</h3>
+      <p><strong>Responsible Party</strong><br>Clay Oven by Sharma<br>[Legal form]<br>Represented by: [Full legal name]<br>[Street address]<br>[Postal code] Cottbus, Germany<br>Tel: [Phone number]<br>Email: [Email address]</p>
+      <p><strong>SSL/TLS Encryption</strong><br>This site uses SSL/TLS encryption. You can recognize an encrypted connection by "https://" in the browser address bar. When activated, data you transmit to us cannot be read by third parties.</p>
+      <h3>4. Data Collection on this Website</h3>
+      <p><strong>Cookies</strong><br>Our website uses cookies. Technically necessary cookies are stored on the basis of Art. 6 para. 1 lit. f GDPR. Other cookies are only stored with your consent (Art. 6 para. 1 lit. a GDPR).</p>
+      <p><strong>Server Log Files</strong><br>Our hosting provider automatically collects information in server log files: browser type and version, operating system, referrer URL, hostname, time of server request, and IP address. This is based on Art. 6 para. 1 lit. f GDPR.</p>
+      <p><strong>Contact Form</strong><br>If you send us inquiries via our contact form, your information will be stored for the purpose of processing your inquiry. Processing is based on Art. 6 para. 1 lit. b GDPR or Art. 6 para. 1 lit. f GDPR.</p>
+      <p><strong>Reservation Form</strong><br>Reservation data (name, contact details, date, number of guests) is processed solely for handling your reservation under Art. 6 para. 1 lit. b GDPR. Data is deleted once the reservation is completed.</p>
+      <h3>5. Plugins and Tools</h3>
+      <p><strong>Google Web Fonts</strong><br>This website uses Google Web Fonts. When you access a page, your browser loads the required fonts from Google's servers. Use is based on Art. 6 para. 1 lit. f GDPR. More information: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">https://policies.google.com/privacy</a></p>
+    </div>
+    <div class="imprint-panel imprint-panel-de">
+      <h2>Datenschutzerklärung</h2>
+      <h3>1. Datenschutz auf einen Blick</h3>
+      <p><strong>Allgemeine Hinweise</strong><br>Die folgenden Hinweise geben einen einfachen Überblick über den Umgang mit Ihren personenbezogenen Daten auf dieser Website.</p>
+      <p><strong>Wer ist verantwortlich?</strong><br>Die Datenverarbeitung erfolgt durch den Websitebetreiber. Kontaktdaten finden Sie im Impressum.</p>
+      <p><strong>Wie erfassen wir Ihre Daten?</strong><br>Ihre Daten werden erhoben, wenn Sie uns diese mitteilen — z. B. über ein Kontakt- oder Reservierungsformular. Weitere Daten werden automatisch beim Besuch der Website erfasst (Browser, Betriebssystem, Uhrzeit des Seitenaufrufs).</p>
+      <p><strong>Welche Rechte haben Sie?</strong><br>Sie haben jederzeit das Recht auf Auskunft, Berichtigung oder Löschung Ihrer gespeicherten personenbezogenen Daten sowie ein Beschwerderecht bei der zuständigen Aufsichtsbehörde.</p>
+      <h3>2. Hosting</h3>
+      <p>Diese Website wird bei einem externen Dienstleister gehostet. Wir haben mit unserem Hoster einen Auftragsverarbeitungsvertrag (AVV) abgeschlossen.</p>
+      <p><strong>Hosting-Anbieter:</strong><br>[PLATZHALTER — z. B. STRATO AG, Hetzner, Netlify, Vercel]</p>
+      <h3>3. Allgemeine Hinweise</h3>
+      <p><strong>Verantwortliche Stelle</strong><br>Clay Oven by Sharma<br>[Rechtsform]<br>Vertreten durch: [Vollständiger Name]<br>[Straße und Hausnummer]<br>[Postleitzahl] Cottbus, Deutschland<br>Tel: [Telefonnummer]<br>E-Mail: [E-Mail-Adresse]</p>
+      <p><strong>SSL-/TLS-Verschlüsselung</strong><br>Diese Seite nutzt SSL-/TLS-Verschlüsselung. Eine verschlüsselte Verbindung erkennen Sie am „https://" in der Adresszeile des Browsers.</p>
+      <h3>4. Datenerfassung auf dieser Website</h3>
+      <p><strong>Cookies</strong><br>Technisch notwendige Cookies werden auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO gespeichert. Andere Cookies nur mit Ihrer Einwilligung (Art. 6 Abs. 1 lit. a DSGVO).</p>
+      <p><strong>Server-Log-Dateien</strong><br>Der Provider erhebt automatisch Informationen in Server-Log-Dateien: Browsertyp, Betriebssystem, Referrer-URL, Hostname, Uhrzeit und IP-Adresse. Grundlage: Art. 6 Abs. 1 lit. f DSGVO.</p>
+      <p><strong>Kontaktformular</strong><br>Ihre Angaben werden zur Bearbeitung Ihrer Anfrage gespeichert. Grundlage: Art. 6 Abs. 1 lit. b bzw. lit. f DSGVO.</p>
+      <p><strong>Reservierungsformular</strong><br>Reservierungsdaten werden ausschließlich zur Bearbeitung Ihrer Reservierung verarbeitet (Art. 6 Abs. 1 lit. b DSGVO) und danach gelöscht.</p>
+      <h3>5. Plugins und Tools</h3>
+      <p><strong>Google Web Fonts</strong><br>Diese Seite nutzt Google Web Fonts. Ihr Browser lädt die benötigten Schriften von Google-Servern. Grundlage: Art. 6 Abs. 1 lit. f DSGVO. Weitere Informationen: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">https://policies.google.com/privacy</a></p>
+    </div>
+  </div>
+</div>
+
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <div class="nav-logo">
+    <img src="Images/logo.png" alt="Clay Oven by Sharma"/>
+  </div>
+  <div class="nav-links">
+    <a href="#" onclick="goTo('about');return false;"       data-en="About"      data-de="Über uns">Über uns</a>
+    <a href="#" onclick="goTo('menu');return false;"        data-en="Menu"       data-de="Speisekarte">Speisekarte</a>
+    <a href="#" onclick="goTo('experience');return false;"  data-en="Experience" data-de="Erlebnis">Erlebnis</a>
+    <a href="#" onclick="goTo('reviews');return false;"     data-en="Reviews"    data-de="Bewertungen">Bewertungen</a>
+    <a href="#" onclick="goTo('footer');return false;"      data-en="Contact"    data-de="Kontakt">Kontakt</a>
+    <a href="#" class="nav-book" onclick="openContact();return false;" data-en="Book a Table" data-de="Tisch reservieren">Tisch reservieren</a>
+    <div class="lang-switch" aria-label="Choose language">
+      <button class="lang-btn" type="button" data-lang="en">EN</button>
+      <button class="lang-btn active" type="button" data-lang="de">DE</button>
+    </div>
+  </div>
+  <button class="hamburger" id="hamburger"><span></span><span></span></button>
+</nav>
+
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg">
+    <img src="Images/img-hero.jpg" alt=""/>
+  </div>
+  <div class="hero-img-float">
+    <img src="Images/IMG1.JPG" alt="Food"/>
+  </div>
+  <div class="hero-content">
+    <h1 class="hero-title">
+      <span class="t-en">Fire-Roasted<em class="hero-title-script"><span class="hero-title-script-i">I</span>ndian</em>Cuisine</span>
+      <span class="t-de">Feuergeröstete<em class="hero-title-script"><span class="hero-title-script-i">I</span>ndische</em>Küche</span>
+    </h1>
+    <div class="hero-actions">
+      <a href="#" class="btn-ghost" onclick="goTo('menu');return false;" data-en="Explore Menu" data-de="Speisekarte ansehen">Speisekarte ansehen</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">Clay Oven by Sharma</span>
+    <span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item" data-en="Fire-Roasted Indian Cuisine" data-de="Feuergeröstete indische Küche">Feuergeröstete indische Küche</span>
+    <span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item" data-en="Cottbus, Germany" data-de="Cottbus, Deutschland">Cottbus, Deutschland</span>
+    <span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item" data-en="Tue–Sat 17:00–23:00" data-de="Di–Sa 17:00–23:00">Di–Sa 17:00–23:00</span>
+    <span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item">Clay Oven by Sharma</span>
+    <span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item" data-en="Fire-Roasted Indian Cuisine" data-de="Feuergeröstete indische Küche">Feuergeröstete indische Küche</span>
+    <span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item" data-en="Cottbus, Germany" data-de="Cottbus, Deutschland">Cottbus, Deutschland</span>
+    <span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item" data-en="Tue–Sat 17:00–23:00" data-de="Di–Sa 17:00–23:00">Di–Sa 17:00–23:00</span>
+    <span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item">Clay Oven by Sharma</span>
+    <span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item" data-en="Fire-Roasted Indian Cuisine" data-de="Feuergeröstete indische Küche">Feuergeröstete indische Küche</span>
+    <span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item" data-en="Cottbus, Germany" data-de="Cottbus, Deutschland">Cottbus, Deutschland</span>
+    <span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item" data-en="Tue–Sat 17:00–23:00" data-de="Di–Sa 17:00–23:00">Di–Sa 17:00–23:00</span>
+    <span class="marquee-item marquee-dot">✦</span>
+  </div>
+</div>
+
+
+<!-- ABOUT -->
+<section class="about-simple" id="about">
+  <div class="about-simple-inner reveal">
+    <p class="section-label section-label-center" data-en="Our Story" data-de="Unsere Geschichte">Unsere Geschichte</p>
+    <h2 class="about-simple-heading">
+      <span class="t-en">More than a meal,<br>an <em>experience</em></span>
+      <span class="t-de">Mehr als eine Mahlzeit,<br>ein <em>Erlebnis</em></span>
+    </h2>
+    <p class="about-simple-body" data-en="Nestled in the heart of Cottbus, Clay Oven by Sharma brings the ancient art of tandoor cooking to Germany. Every dish is a journey — from the smoky depths of the clay oven to the warmth of our table. Each ingredient is fresh, local, and refined to perfection." data-de="Mitten im Herzen von Cottbus bringt Clay Oven by Sharma die alte Kunst des Tandoor-Kochens nach Deutschland. Jedes Gericht ist eine Reise, von der rauchigen Tiefe des Lehmofens bis zur Wärme unseres Tisches. Jede Zutat ist frisch, lokal und fein abgestimmt.">Mitten im Herzen von Cottbus bringt Clay Oven by Sharma die alte Kunst des Tandoor-Kochens nach Deutschland. Jedes Gericht ist eine Reise, von der rauchigen Tiefe des Lehmofens bis zur Wärme unseres Tisches. Jede Zutat ist frisch, lokal und fein abgestimmt.</p>
+  </div>
+</section>
+
+
+<!-- NAANWICH SPECIAL -->
+<section class="editorial-sec" id="naanwich-sec">
+  <div class="editorial-bg">
+    <img src="Images/img-reviews-bg.jpg" alt=""/>
+  </div>
+  <div class="editorial-inner">
+
+    <!-- LEFT CELL — Naanwich -->
+    <div class="editorial-cell editorial-cell-left">
+      <div class="editorial-ghost-num">01</div>
+      <div class="editorial-img-wrap">
+        <img src="Images/img-about.jpg" alt="Naanwich"/>
+      </div>
+      <div class="editorial-body">
+        <p class="editorial-label">
+          <span class="t-en">Best food to take away</span>
+          <span class="t-de">Bestes Essen zum Mitnehmen</span>
+        </p>
+        <h3 class="editorial-name">Naanwich</h3>
+        <p class="editorial-desc" data-en="Clay oven bread filled with spiced chicken or paneer, crisp salad, and house-made chutneys. Fresh, bold, and easy to enjoy on the go." data-de="Lehmofenbrot gefüllt mit gewürztem Chicken oder Paneer, knackigem Salat und hausgemachten Chutneys. Frisch, kräftig und perfekt für unterwegs.">Lehmofenbrot gefüllt mit gewürztem Chicken oder Paneer, knackigem Salat und hausgemachten Chutneys. Frisch, kräftig und perfekt für unterwegs.</p>
+        <a href="#" class="editorial-cta" onclick="openContact();return false;" data-en="Order Now ↗" data-de="Jetzt bestellen ↗">Jetzt bestellen ↗</a>
+      </div>
+    </div>
+
+    <!-- DIVIDER -->
+    <div class="editorial-divider"></div>
+
+    <!-- RIGHT CELL — Gericht -->
+    <div class="editorial-cell editorial-cell-right">
+      <div class="editorial-ghost-num">02</div>
+      <div class="editorial-img-wrap">
+        <img src="Images/IMG1.JPG" alt="Gericht"/>
+      </div>
+      <div class="editorial-body">
+        <p class="editorial-label">
+          <span class="t-en">Best food to dine in</span>
+          <span class="t-de">Bestes Essen zum Genießen vor Ort</span>
+        </p>
+        <h3 class="editorial-name" data-en="Food Dish" data-de="Gericht">Gericht</h3>
+        <p class="editorial-desc" data-en="A warm clay oven favorite served fresh at the table, layered with smoky spice, tender texture, and the full comfort of dining in." data-de="Ein warmer Favorit aus dem Lehmofen, frisch am Tisch serviert, mit rauchiger Würze, zarter Textur und dem vollen Genuss vor Ort.">Ein warmer Favorit aus dem Lehmofen, frisch am Tisch serviert, mit rauchiger Würze, zarter Textur und dem vollen Genuss vor Ort.</p>
+        <a href="#" class="editorial-cta" onclick="goTo('menu');return false;" data-en="Explore Menu ↗" data-de="Speisekarte ansehen ↗">Speisekarte ansehen ↗</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- MENU -->
+<section class="menu-sec" id="menu">
+  <div class="menu-bg-img">
+    <img src="Images/img-hero.jpg" alt=""/>
+  </div>
+  <div class="menu-inner">
+    <div class="menu-header reveal">
+      <p class="section-label section-label-center" data-en="Fire-Roasted Flavours" data-de="Feuergeröstete Aromen">Feuergeröstete Aromen</p>
+      <h2 class="menu-title">
+        <span data-en="Our" data-de="Unsere">Unsere</span> <em data-en="Menu" data-de="Speisekarte">Speisekarte</em>
+      </h2>
+      <p class="menu-sub" data-en="Crafted with fresh ingredients, ancient spice knowledge & the clay oven" data-de="Zubereitet mit frischen Zutaten, altem Gewürzwissen und dem Lehmofen">Zubereitet mit frischen Zutaten, altem Gewürzwissen und dem Lehmofen</p>
+    </div>
+    <div class="menu-tabs">
+      <button class="tab active" onclick="switchTab(this,'soups')"    data-en="Soups"    data-de="Suppen">Suppen</button>
+      <button class="tab"        onclick="switchTab(this,'starters')" data-en="Starters"  data-de="Vorspeisen">Vorspeisen</button>
+      <button class="tab"        onclick="switchTab(this,'tandoori')" data-en="Tandoori"  data-de="Tandoori">Tandoori</button>
+      <button class="tab"        onclick="switchTab(this,'chicken')"  data-en="Chicken"   data-de="Chicken">Chicken</button>
+      <button class="tab"        onclick="switchTab(this,'lamb')"     data-en="Lamb"      data-de="Lamm">Lamm</button>
+      <button class="tab"        onclick="switchTab(this,'naanwich')" data-en="Naanwich"  data-de="Naanwich">Naanwich</button>
+      <button class="tab"        onclick="switchTab(this,'sides')"    data-en="Sides"     data-de="Beilagen">Beilagen</button>
+      <button class="tab"        onclick="switchTab(this,'drinks')"   data-en="Drinks"    data-de="Getränke">Getränke</button>
+    </div>
+
+    <div class="menu-panel active" id="panel-soups">
+      <div class="menu-grid">
+        <div class="menu-item"><div class="item-info"><div class="item-name" data-en="Chicken Soup"  data-de="Hühnersuppe">Hühnersuppe</div><div class="item-desc" data-en="Homemade chicken broth with fresh herbs" data-de="Hausgemachte Hühnerbrühe mit frischen Kräutern">Hausgemachte Hühnerbrühe mit frischen Kräutern</div></div><div class="item-price">€5.50</div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name" data-en="Garlic Soup"   data-de="Knoblauchsuppe">Knoblauchsuppe</div><div class="item-desc" data-en="Rich garlic broth, slow cooked" data-de="Kräftige Knoblauchbrühe, langsam gekocht">Kräftige Knoblauchbrühe, langsam gekocht</div></div><div class="item-price">€5.50</div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name" data-en="Dal Soup"      data-de="Dal-Suppe">Dal-Suppe</div><div class="item-desc" data-en="Spiced lentil soup, vegan" data-de="Gewürzte Linsensuppe, vegan">Gewürzte Linsensuppe, vegan</div></div><div class="item-price">€5.00</div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Linsensuppe</div><div class="item-desc" data-en="Homemade lentil soup, vegan" data-de="Hausgemachte Linsensuppe, vegan">Hausgemachte Linsensuppe, vegan</div></div><div class="item-price">€5.00</div></div>
+      </div>
+    </div>
+
+    <div class="menu-panel" id="panel-starters">
+      <div class="menu-grid">
+        <div class="menu-item"><div class="item-info"><div class="item-name">Mix Pakora</div><div class="item-desc" data-en="Assorted fried snacks with mint yogurt dip" data-de="Gemischte frittierte Snacks mit Minz-Joghurt-Dip">Gemischte frittierte Snacks mit Minz-Joghurt-Dip</div></div><div class="item-price">€8.50</div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Samosa (2 Stück)</div><div class="item-desc" data-en="Spiced potato pastry pockets" data-de="Teigtaschen mit gewürzter Kartoffelfüllung">Teigtaschen mit gewürzter Kartoffelfüllung</div></div><div class="item-price">€6.50</div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name" data-en="Potato Reël" data-de="Kartoffelrollen">Kartoffelrollen</div><div class="item-desc" data-en="Homemade crispy potato rolls, vegan" data-de="Hausgemachte knusprige Kartoffelrollen, vegan">Hausgemachte knusprige Kartoffelrollen, vegan</div></div><div class="item-price">€7.00</div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name" data-en="Green Salad" data-de="Grüner Salat">Grüner Salat</div><div class="item-desc" data-en="Tomato, onion, cucumber" data-de="Tomate, Zwiebel, Gurke">Tomate, Zwiebel, Gurke</div></div><div class="item-price">€4.50</div></div>
+      </div>
+    </div>
+
+    <div class="menu-panel" id="panel-tandoori">
+      <div class="menu-grid">
+        <div class="menu-item"><div class="item-info"><div class="item-name">Tandoori Chicken</div><div class="item-desc" data-en="Marinated in yogurt and spices, clay oven roasted" data-de="In Joghurt und Gewürzen mariniert, im Lehmofen geröstet">In Joghurt und Gewürzen mariniert, im Lehmofen geröstet</div></div><div class="item-price">€13.50</div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Chicken Garlic Tikka</div><div class="item-desc" data-en="Tender chicken with garlic marinade" data-de="Zartes Chicken mit Knoblauchmarinade">Zartes Chicken mit Knoblauchmarinade</div></div><div class="item-price">€14.00</div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Chicken Malai Tikka</div><div class="item-desc" data-en="Creamy marinated chicken tikka" data-de="Cremig mariniertes Chicken Tikka">Cremig mariniertes Chicken Tikka</div></div><div class="item-price">€14.50</div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Paneer Tikka</div><div class="item-desc" data-en="Spiced cottage cheese, clay oven roasted" data-de="Gewürzter Paneer, im Lehmofen geröstet">Gewürzter Paneer, im Lehmofen geröstet</div></div><div class="item-price">€13.00</div></div>
+      </div>
+    </div>
+
+    <div class="menu-panel" id="panel-chicken">
+      <div class="menu-grid">
+        <div class="menu-item"><div class="item-info"><div class="item-name" data-en="Chicken Butter — Sharma Special" data-de="Butter Chicken — Sharma Special">Butter Chicken — Sharma Special</div><div class="item-desc" data-en="Our signature butter chicken" data-de="Unser charakteristisches Butter Chicken">Unser charakteristisches Butter Chicken</div></div><div class="item-price">€14.90</div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name" data-en="Traditional Chicken Tikka" data-de="Traditionelles Chicken Tikka">Traditionelles Chicken Tikka</div><div class="item-desc" data-en="Classic tikka masala" data-de="Klassisches Tikka Masala">Klassisches Tikka Masala</div></div><div class="item-price">€14.50</div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Chicken Karahi</div><div class="item-desc" data-en="Wok-cooked with tomatoes and spices" data-de="Im Wok mit Tomaten und Gewürzen zubereitet">Im Wok mit Tomaten und Gewürzen zubereitet</div></div><div class="item-price">€13.90</div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Chicken Saag</div><div class="item-desc" data-en="Chicken with fresh spinach" data-de="Chicken mit frischem Spinat">Chicken mit frischem Spinat</div></div><div class="item-price">€13.90</div></div>
+      </div>
+    </div>
+
+    <div class="menu-panel" id="panel-lamb">
+      <div class="menu-grid">
+        <div class="menu-item"><div class="item-info"><div class="item-name">Lamb Rogan Josh</div><div class="item-desc" data-en="Slow-cooked Kashmiri lamb" data-de="Langsam gegartes Lamm nach Kaschmir-Art">Langsam gegartes Lamm nach Kaschmir-Art</div></div><div class="item-price">€16.90</div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Lamm Keepy Dhaba Curry</div><div class="item-desc" data-en="Rustic lamb curry" data-de="Rustikales Lamm-Curry">Rustikales Lamm-Curry</div></div><div class="item-price">€16.50</div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Lamm do Pyaza</div><div class="item-desc" data-en="Lamb with onion and mushroom" data-de="Lamm mit Zwiebeln und Champignons">Lamm mit Zwiebeln und Champignons</div></div><div class="item-price">€16.50</div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Lamm Karahi</div><div class="item-desc" data-en="Wok-cooked lamb with tomatoes" data-de="Im Wok gegartes Lamm mit Tomaten">Im Wok gegartes Lamm mit Tomaten</div></div><div class="item-price">€16.90</div></div>
+      </div>
+    </div>
+
+    <div class="menu-panel" id="panel-naanwich">
+      <div class="menu-grid">
+        <div class="menu-item"><div class="item-info"><div class="item-name">Chicken Naanwich</div><div class="item-desc" data-en="Clay oven bread filled with spiced chicken and chutneys" data-de="Lehmofenbrot gefüllt mit gewürztem Chicken und Chutneys">Lehmofenbrot gefüllt mit gewürztem Chicken und Chutneys</div></div><div class="item-price">€10.90</div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Paneer Naanwich</div><div class="item-desc" data-en="Clay oven bread filled with paneer tikka and chutneys" data-de="Lehmofenbrot gefüllt mit Paneer Tikka und Chutneys">Lehmofenbrot gefüllt mit Paneer Tikka und Chutneys</div></div><div class="item-price">€10.50</div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Thali Veg</div><div class="item-desc" data-en="Amritsari Kulcha with chutney and sides" data-de="Amritsari Kulcha mit Chutney und Beilagen">Amritsari Kulcha mit Chutney und Beilagen</div></div><div class="item-price">€13.90</div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Thali Non-Veg</div><div class="item-desc" data-en="Amritsari Kulcha with chicken and sides" data-de="Amritsari Kulcha mit Chicken und Beilagen">Amritsari Kulcha mit Chicken und Beilagen</div></div><div class="item-price">€15.90</div></div>
+      </div>
+    </div>
+
+    <div class="menu-panel" id="panel-sides">
+      <div class="menu-grid">
+        <div class="menu-item"><div class="item-info"><div class="item-name">Tandoori Roti</div><div class="item-desc" data-en="Clay oven flatbread" data-de="Fladenbrot aus dem Lehmofen">Fladenbrot aus dem Lehmofen</div></div><div class="item-price">€2.50</div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name" data-en="Garlic Butter Naan" data-de="Knoblauch-Butter-Naan">Knoblauch-Butter-Naan</div><div class="item-desc" data-en="Soft naan with garlic butter" data-de="Weiches Naan mit Knoblauchbutter">Weiches Naan mit Knoblauchbutter</div></div><div class="item-price">€3.50</div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Amritsari Kulcha</div><div class="item-desc" data-en="Stuffed clay oven bread" data-de="Gefülltes Brot aus dem Lehmofen">Gefülltes Brot aus dem Lehmofen</div></div><div class="item-price">€3.90</div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name" data-en="Jeera Rice" data-de="Jeera-Reis">Jeera-Reis</div><div class="item-desc" data-en="Cumin-infused basmati rice" data-de="Basmati-Reis mit Kreuzkümmel">Basmati-Reis mit Kreuzkümmel</div></div><div class="item-price">€3.50</div></div>
+      </div>
+    </div>
+
+    <div class="menu-panel" id="panel-drinks">
+      <div class="menu-grid">
+        <div class="menu-item"><div class="item-info"><div class="item-name">Mango Lassi</div><div class="item-desc" data-en="Homemade yogurt mango drink" data-de="Hausgemachtes Joghurt-Mango-Getränk">Hausgemachtes Joghurt-Mango-Getränk</div></div><div class="item-price">€4.50</div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Nimbu Paani</div><div class="item-desc" data-en="Fresh homemade lemonade" data-de="Frische hausgemachte Limonade">Frische hausgemachte Limonade</div></div><div class="item-price">€4.00</div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Masala Chai</div><div class="item-desc" data-en="Spiced Indian tea" data-de="Gewürzter indischer Tee">Gewürzter indischer Tee</div></div><div class="item-price">€3.50</div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Indisches Bier</div><div class="item-desc" data-en="Indian beer" data-de="Indisches Bier">Indisches Bier</div></div><div class="item-price">€4.50</div></div>
+      </div>
+    </div>
+
+    <div class="menu-order">
+      <a href="https://www.lieferando.de" target="_blank" class="btn-primary" data-en="Order Delivery" data-de="Lieferung bestellen">Lieferung bestellen</a>
+      <a href="#" class="btn-primary btn-outline" data-en="Takeaway" data-de="Zum Mitnehmen">Zum Mitnehmen</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- EXPERIENCE -->
+<section class="experience" id="experience">
+  <div class="exp-header reveal">
+    <div>
+      <p class="section-label" data-en="The Atmosphere" data-de="Die Atmosphäre">Die Atmosphäre</p>
+      <h2 class="exp-title">
+        <span class="t-en">Dinner the way<br>it <em>should feel</em></span>
+        <span class="t-de">Abendessen, wie<br>es <em>sich anfühlen sollte</em></span>
+      </h2>
+    </div>
+    <p class="exp-desc" data-en="Step into warmth. The clay oven glows, spices fill the air, and every corner of our space is designed to slow time down." data-de="Treten Sie ein in Wärme. Der Lehmofen glüht, Gewürze erfüllen die Luft, und jeder Winkel unseres Raums ist dafür gemacht, die Zeit langsamer werden zu lassen.">Treten Sie ein in Wärme. Der Lehmofen glüht, Gewürze erfüllen die Luft, und jeder Winkel unseres Raums ist dafür gemacht, die Zeit langsamer werden zu lassen.</p>
+  </div>
+  <div class="exp-grid">
+    <div class="exp-card reveal">
+      <img src="Images/img-exp1.jpg" alt="The Oven"/>
+      <div class="exp-card-overlay">
+        <h3 class="exp-card-title">
+          <span class="t-en">Ancient Fire,<br>Modern Flavour</span>
+          <span class="t-de">Uraltes Feuer,<br>moderner Geschmack</span>
+        </h3>
+      </div>
+    </div>
+    <div class="exp-card reveal reveal-delay-1">
+      <img src="Images/img-exp2.jpg" alt="The Space"/>
+      <div class="exp-card-overlay">
+        <h3 class="exp-card-title">
+          <span class="t-en">Warm, Intimate<br>Evenings</span>
+          <span class="t-de">Warme, vertraute<br>Abende</span>
+        </h3>
+      </div>
+    </div>
+    <div class="exp-card reveal reveal-delay-2">
+      <img src="Images/img-exp3.jpg" alt="The Craft"/>
+      <div class="exp-card-overlay">
+        <h3 class="exp-card-title">
+          <span class="t-en">Spices Mastered<br>Over Generations</span>
+          <span class="t-de">Gewürze perfektioniert<br>über Generationen</span>
+        </h3>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="reviews-bg">
+    <img src="Images/img-reviews-bg.jpg" alt=""/>
+  </div>
+  <div class="reviews-header">
+    <h2 class="reviews-title" data-en="What our guests say" data-de="Was unsere Gäste sagen">Was unsere Gäste sagen</h2>
+    <div class="reviews-nav">
+      <button class="rev-btn" id="revPrev">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <button class="rev-btn" id="revNext">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="reviews-track" id="reviewsTrack">
+    <div class="review-card">
+      <div class="review-quote">"</div>
+      <p class="review-text" data-en="I loved the harmony between textures and flavours in every dish. This place proves that luxury dining can still feel warm and welcoming." data-de="Ich liebe die Harmonie zwischen Texturen und Aromen in jedem Gericht. Dieses Restaurant beweist, dass gehobenes Essen trotzdem warm und einladend sein kann.">Ich liebe die Harmonie zwischen Texturen und Aromen in jedem Gericht. Dieses Restaurant beweist, dass gehobenes Essen trotzdem warm und einladend sein kann.</p>
+      <div class="review-author">— Marcus Weber</div>
+      <div class="review-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+    </div>
+    <div class="review-card">
+      <div class="review-quote">"</div>
+      <p class="review-text" data-en="The Naanwich changed how I think about Indian food. Fresh from the clay oven, perfectly balanced. Absolutely unforgettable." data-de="Das Naanwich hat meine Sicht auf indisches Essen verändert. Frisch aus dem Lehmofen, perfekt ausbalanciert. Absolut unvergesslich.">Das Naanwich hat meine Sicht auf indisches Essen verändert. Frisch aus dem Lehmofen, perfekt ausbalanciert. Absolut unvergesslich.</p>
+      <div class="review-author">— Sara Kaufmann</div>
+      <div class="review-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+    </div>
+    <div class="review-card">
+      <div class="review-quote">"</div>
+      <p class="review-text" data-en="The atmosphere is warm, the food is fire. Clay Oven is our go-to spot for special occasions in Cottbus. We keep coming back." data-de="Die Atmosphäre ist warm, das Essen großartig. Clay Oven ist unser Lieblingsort für besondere Anlässe in Cottbus. Wir kommen immer wieder.">Die Atmosphäre ist warm, das Essen großartig. Clay Oven ist unser Lieblingsort für besondere Anlässe in Cottbus. Wir kommen immer wieder.</p>
+      <div class="review-author">— Thomas Richter</div>
+      <div class="review-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+    </div>
+    <div class="review-card">
+      <div class="review-quote">"</div>
+      <p class="review-text" data-en="Butter Chicken Sharma Special — I still dream about it. The service was impeccable, the ambience divine. A hidden gem in Cottbus." data-de="Vom Butter Chicken Sharma Special träume ich immer noch. Der Service war makellos, das Ambiente wunderbar. Ein Geheimtipp in Cottbus.">Vom Butter Chicken Sharma Special träume ich immer noch. Der Service war makellos, das Ambiente wunderbar. Ein Geheimtipp in Cottbus.</p>
+      <div class="review-author">— Lena Hoffmann</div>
+      <div class="review-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- RESERVATION -->
+<section class="reservation" id="reservation">
+  <div class="res-bg">
+    <img src="Images/img-hero.jpg" alt=""/>
+  </div>
+  <div class="res-inner reveal">
+    <h2 class="res-title">
+      <span data-en="A table awaits" data-de="Ein Tisch wartet auf">Ein Tisch wartet auf</span> <em data-en="you" data-de="Sie">Sie</em>
+    </h2>
+    <p class="res-text" data-en="Allow us to prepare an experience crafted entirely around you. Every evening at Clay Oven is an occasion worth remembering." data-de="Lassen Sie uns ein Erlebnis vorbereiten, das ganz auf Sie abgestimmt ist. Jeder Abend im Clay Oven ist ein Anlass, den man gern in Erinnerung behält.">Lassen Sie uns ein Erlebnis vorbereiten, das ganz auf Sie abgestimmt ist. Jeder Abend im Clay Oven ist ein Anlass, den man gern in Erinnerung behält.</p>
+    <div class="res-info-row">
+      <div class="res-info-item">
+        <div class="res-info-label" data-en="Location" data-de="Standort">Standort</div>
+        <div class="res-info-val">Altmarkt 21, Cottbus</div>
+      </div>
+      <div class="res-info-item">
+        <div class="res-info-label" data-en="Hours" data-de="Öffnungszeiten">Öffnungszeiten</div>
+        <div class="res-info-val" data-en="Tue–Sat 17:00–23:00" data-de="Di–Sa 17:00–23:00">Di–Sa 17:00–23:00</div>
+      </div>
+    </div>
+    <div class="res-cta">
+      <a href="#" class="btn-primary" onclick="openContact();return false;" data-en="Book a Table" data-de="Tisch reservieren">Tisch reservieren</a>
+    </div>
+    <div class="res-cta">
+      <a href="tel:+493550000000" class="btn-ghost btn-ghost-white" data-en="OR Call Us" data-de="Oder anrufen">Oder anrufen</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer class="footer" id="footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <img src="Images/logo.png" alt="Clay Oven by Sharma"/>
+      <p data-en="Fire-roasted Indian cuisine in the heart of Cottbus. A place where ancient traditions meet modern warmth." data-de="Feuergeröstete indische Küche im Herzen von Cottbus. Ein Ort, an dem alte Traditionen auf moderne Wärme treffen.">Feuergeröstete indische Küche im Herzen von Cottbus. Ein Ort, an dem alte Traditionen auf moderne Wärme treffen.</p>
+    </div>
+    <div class="footer-col">
+      <h4 data-en="Navigate" data-de="Navigation">Navigation</h4>
+      <a href="#" onclick="goTo('about');return false;"      data-en="About Us"    data-de="Über uns">Über uns</a>
+      <a href="#" onclick="goTo('menu');return false;"       data-en="Our Menu"    data-de="Unsere Speisekarte">Unsere Speisekarte</a>
+      <a href="#" onclick="goTo('experience');return false;" data-en="Experience"  data-de="Erlebnis">Erlebnis</a>
+      <a href="#" onclick="goTo('reviews');return false;"    data-en="Reviews"     data-de="Bewertungen">Bewertungen</a>
+      <a href="#" onclick="openContact();return false;"      data-en="Book a Table" data-de="Tisch reservieren">Tisch reservieren</a>
+      <a href="#" onclick="openImprint();return false;"      data-en="Imprint"     data-de="Impressum">Impressum</a>
+      <a href="#" onclick="openPrivacy();return false;"      data-en="Privacy Policy" data-de="Datenschutzerklärung">Datenschutzerklärung</a>
+    </div>
+    <div class="footer-col">
+      <h4 data-en="Contact" data-de="Kontakt">Kontakt</h4>
+      <p>Altmarkt 21</p>
+      <p>03046 Cottbus, Germany</p>
+      <a href="tel:+493550000000">+49 (355) 000-0000</a>
+      <a href="mailto:solutionszukunft@gmail.com">solutionszukunft@gmail.com</a>
+      <p>@clayovenbysharma</p>
+    </div>
+    <div class="footer-col">
+      <h4 data-en="Hours" data-de="Öffnungszeiten">Öffnungszeiten</h4>
+      <div class="footer-hours-item"><span data-en="Tuesday"   data-de="Dienstag">Dienstag</span><span>17:00–23:00</span></div>
+      <div class="footer-hours-item"><span data-en="Wednesday" data-de="Mittwoch">Mittwoch</span><span>17:00–23:00</span></div>
+      <div class="footer-hours-item"><span data-en="Thursday"  data-de="Donnerstag">Donnerstag</span><span>17:00–23:00</span></div>
+      <div class="footer-hours-item"><span data-en="Friday"    data-de="Freitag">Freitag</span><span>17:00–23:00</span></div>
+      <div class="footer-hours-item"><span data-en="Saturday"  data-de="Samstag">Samstag</span><span>17:00–23:00</span></div>
+      <div class="footer-hours-item closed"><span data-en="Sunday"  data-de="Sonntag">Sonntag</span><span data-en="Closed" data-de="Geschlossen">Geschlossen</span></div>
+      <div class="footer-hours-item closed"><span data-en="Monday"  data-de="Montag">Montag</span><span data-en="Closed" data-de="Geschlossen">Geschlossen</span></div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span data-en="© 2026 Clay Oven by Sharma. All rights reserved." data-de="© 2026 Clay Oven by Sharma. Alle Rechte vorbehalten.">© 2026 Clay Oven by Sharma. Alle Rechte vorbehalten.</span>
+    <span><span data-en="Design & Development" data-de="Design & Entwicklung">Design & Entwicklung</span> <a href="#">Titikxa Kamani</a></span>
+  </div>
+</footer>
+
+
+<!-- STICKY BAR -->
+<div class="sticky-bar" id="stickyBar">
+  <span class="sticky-bar-text" data-en="Tue–Sat · 17:00–23:00" data-de="Di–Sa · 17:00–23:00">Di–Sa · 17:00–23:00</span>
+  <div class="sticky-bar-divider"></div>
+  <span class="sticky-bar-cta" onclick="openContact()" data-en="Book a Table →" data-de="Tisch reservieren →">Tisch reservieren →</span>
+</div>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
